@@ -1,15 +1,18 @@
 # Rust build artifacts
 /target/
 **/*.rs.bk
-Cargo.lock
 
-# Enclave image (host in GitHub Releases instead)
+# Enclave image (large binary - host in GitHub Releases instead)
 *.eif
 
 # Secret/private keys - NEVER commit these
 *.sec
 *.pem
 *.key
+keys/
+
+# Generated files
+app.pub
 
 # Log files
 *.log
@@ -29,5 +32,5 @@ Thumbs.db
 .env
 .env.*
 
-# AWS credentials
-aws.cert
+# Claude Code
+.claude/

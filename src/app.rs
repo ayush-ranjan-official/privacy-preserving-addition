@@ -3,7 +3,6 @@ use chacha20poly1305::{
     ChaCha20Poly1305,
 };
 use clap::Parser;
-use libsodium_sys::crypto_sign_ed25519_sk_to_curve25519;
 use std::error::Error;
 use std::fs::File;
 use std::io::Read;
@@ -42,13 +41,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
     );
 
     let mut file = File::open(cli.secret)?;
-    let mut ed25519_secret = [0; 64];
-    file.read_exact(&mut ed25519_secret)?;
-
-    let mut secret = [0; 32];
-    if unsafe { crypto_sign_ed25519_sk_to_curve25519(secret.as_mut_ptr(), ed25519_secret.as_mut_ptr()) } != 0 {
-        return Err("failed to convert ed25519 secret to x25519".into());
-    }
+    let mut secret = [0u8; 32];
+    file.read_exact(&mut secret)?;
 
     let mut file = File::open(cli.loader)?;
     let mut loader = [0; 32];

@@ -15,6 +15,7 @@ hyper = { version = "0.14.29", features = ["client", "http1", "http2", "tcp"] }
 serde_cbor = "0.11.2"
 openssl = { version = "0.10", features = ["vendored"] }
 hex = "0.4.3"
+sha2 = "0.10"
 
 [[bin]]
 name = "app"
